@@ -19,6 +19,8 @@ func parseToString(value any) string {
 		return parseArray(v)
 	case map[string]any:
 		return parseMap(v)
+	case error:
+		return v.Error()
 	default:
 		str, err := parseJson(v)
 		if err != nil {
